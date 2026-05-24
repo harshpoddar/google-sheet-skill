@@ -1,0 +1,19 @@
+<svg width="1180" height="296" viewBox="0 0 1180 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="List and resolve spreadsheets">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#020617" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <rect x="18" y="18" width="1144" height="260" rx="18" fill="url(#g)" filter="url(#shadow)"/>
+  <circle cx="48" cy="42" r="7" fill="#ef4444"/>
+  <circle cx="72" cy="42" r="7" fill="#f59e0b"/>
+  <circle cx="96" cy="42" r="7" fill="#22c55e"/>
+  <text x="132" y="47" fill="#94a3b8" font-family="Inter, ui-sans-serif, system-ui" font-size="15">List and resolve spreadsheets</text>
+  <style>.t{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:18px; white-space:pre}</style>
+  <text x="32" y="64" class="t" fill="#e2e8f0">$ python scripts/list_spreadsheets.py --query pipeline</text><text x="32" y="92" class="t" fill="#a7f3d0">Found 3 spreadsheets matching "pipeline"</text><text x="32" y="120" class="t" fill="#e2e8f0"></text><text x="32" y="148" class="t" fill="#93c5fd">NAME                         MODIFIED              ID</text><text x="32" y="176" class="t" fill="#e2e8f0">Growth Pipeline              2026-05-23 14:11      1AbC...xYz</text><text x="32" y="204" class="t" fill="#e2e8f0">Partnership Pipeline         2026-05-18 09:34      1DeF...uVw</text><text x="32" y="232" class="t" fill="#e2e8f0">Lead Sourcing Pipeline       2026-05-11 18:02      1GhI...rSt</text>
+</svg>
