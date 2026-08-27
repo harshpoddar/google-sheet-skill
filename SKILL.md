@@ -57,7 +57,7 @@ Run any script with `--help` for its full flag list. All scripts accept `--json`
 | Read cell values (one or many ranges) | `scripts/read_values.py` | `--csv` for CSV, `--render UNFORMATTED_VALUE` for raw numbers |
 | Write/update cell values | `scripts/write_values.py` | Single range or `--batch-file`; CSV/JSON sources |
 | Append rows to a table | `scripts/append_values.py` | `INSERT_ROWS` (default) or `OVERWRITE` |
-| Add a native table (with column types) | `scripts/add_table.py` | TEXT / DOUBLE / PERCENT / DATE / DROPDOWN / CHECKBOX |
+| Add a native table (with column types) | `scripts/add_table.py` | TEXT / DOUBLE / PERCENT / DATE / DROPDOWN / BOOLEAN (checkbox) |
 | Apply number/date format + cell styling | `scripts/format_numbers.py` | Combine `--type`/`--pattern` with bold/colors/alignment |
 | Add conditional formatting rule | `scripts/conditional_format.py` | `--mode boolean` or `--mode gradient` |
 | Create a pivot table | `scripts/create_pivot.py` | Rows/columns/values as JSON; date bucketing supported |
@@ -134,7 +134,7 @@ python scripts/add_table.py <ID> --sheet-id 0 --name Tasks \
   --columns '[
     {"name":"Task","type":"TEXT"},
     {"name":"Owner","type":"TEXT"},
-    {"name":"Done","type":"CHECKBOX"},
+    {"name":"Done","type":"BOOLEAN"},
     {"name":"Priority","type":"DROPDOWN","values":["P0","P1","P2"]}
   ]'
 ```

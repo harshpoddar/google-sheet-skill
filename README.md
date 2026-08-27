@@ -223,7 +223,7 @@ python scripts/add_table.py <SPREADSHEET_ID> --sheet-id 0 --name Tasks \
   --columns '[
     {"name":"Task","type":"TEXT"},
     {"name":"Owner","type":"TEXT"},
-    {"name":"Done","type":"CHECKBOX"},
+    {"name":"Done","type":"BOOLEAN"},
     {"name":"Priority","type":"DROPDOWN","values":["P0","P1","P2"]}
   ]'
 ```

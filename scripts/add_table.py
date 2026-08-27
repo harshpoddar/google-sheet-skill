@@ -6,12 +6,14 @@ A table needs:
   - a rectangular range (sheetId + start/end row/col, half-open like Sheets API)
   - column properties: name + type per column
 
-Column types:
-  TEXT, DOUBLE, PERCENT, DATE, TIME, DATE_TIME, DROPDOWN, CHECKBOX,
+Column types (as the Sheets API names them):
+  TEXT, DOUBLE, PERCENT, DATE, TIME, DATE_TIME, DROPDOWN, BOOLEAN (checkbox),
   CURRENCY (USD by default; pass --columns with full json for custom), FILES_CHIP,
   PEOPLE_CHIP, FINANCE_CHIP, RATINGS_CHIP
+  ("CHECKBOX" is accepted as a convenience alias for BOOLEAN.)
 
-Dropdown columns may include a values list and (optionally) per-value colors.
+Dropdown columns may include a values list. Sheets auto-colors dropdown chips;
+per-value colors are not settable on a table DROPDOWN column via the API.
 
 Examples:
   # simple table with named columns
@@ -20,7 +22,7 @@ Examples:
       --columns '[
         {"name":"Task","type":"TEXT"},
         {"name":"Owner","type":"TEXT"},
-        {"name":"Done","type":"CHECKBOX"},
+        {"name":"Done","type":"BOOLEAN"},
         {"name":"Priority","type":"DROPDOWN","values":["P0","P1","P2"]}
       ]'
 
@@ -44,29 +46,44 @@ from lib.auth import sheets_service, http_error_class  # noqa: E402
 from lib.utils import die, load_json_arg, print_json  # noqa: E402
 
 
+# The Sheets API's TableColumnProperties.ColumnType enum names a checkbox
+# column BOOLEAN. "CHECKBOX" is the cell-level DataValidation name, not a valid
+# table column type — accept it as an alias so both spellings work.
+_COLUMN_TYPE_ALIASES = {"CHECKBOX": "BOOLEAN"}
+
+# A table column's dataValidationRule only carries `condition`. showCustomUi and
+# strict belong to a cell-level DataValidationRule and are rejected here, so we
+# never emit them and strip them from any passed-through rule.
+_TABLE_DV_REJECTED_KEYS = ("showCustomUi", "strict")
+
+
+def _sanitize_table_dv_rule(rule: dict) -> dict:
+    return {k: v for k, v in rule.items() if k not in _TABLE_DV_REJECTED_KEYS}
+
+
 def build_column_properties(cols: list[dict]) -> list[dict]:
     out = []
     for i, col in enumerate(cols):
         if not isinstance(col, dict) or "name" not in col:
             die(f"ERROR: column {i} must be an object with at least a 'name': {col!r}")
+        col_type = col.get("type", "TEXT")
+        col_type = _COLUMN_TYPE_ALIASES.get(col_type, col_type)
         cp: dict = {
             "columnIndex": col.get("columnIndex", i),
             "columnName": col["name"],
-            "columnType": col.get("type", "TEXT"),
+            "columnType": col_type,
         }
-        if col.get("type") == "DROPDOWN" and "values" in col:
+        if col_type == "DROPDOWN" and "values" in col:
             cp["dataValidationRule"] = {
                 "condition": {
                     "type": "ONE_OF_LIST",
                     "values": [{"userEnteredValue": str(v)} for v in col["values"]],
                 },
-                "showCustomUi": True,
-                "strict": col.get("strict", True),
             }
-        # passthrough for advanced fields
+        # passthrough for advanced fields (sanitized for the table context)
         for k in ("dataValidationRule",):
             if k in col and k not in cp:
-                cp[k] = col[k]
+                cp[k] = _sanitize_table_dv_rule(col[k])
         out.append(cp)
     return out
 
